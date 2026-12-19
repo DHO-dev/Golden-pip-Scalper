@@ -1,0 +1,6 @@
+{
+  "name": "Golden pip Scalper",
+  "description": "Formation interactive au trading et à la maîtrise de XAUUSD en mode sombre : les 6 étapes, graphiques interactifs, quiz d'évaluation et guides MetaTrader 5 & Free Chart.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

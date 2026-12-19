@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Golden pip Scalper</string>
+    <string name="nav_parcours">Parcours</string>
+    <string name="nav_xauusd">XAUUSD</string>
+    <string name="nav_graphiques">Graphiques</string>
+    <string name="nav_quiz">Quiz</string>
+    <string name="nav_guides">Guides</string>
+    <string name="app_tagline">Trading &amp; Maîtrise de l\'Or (XAUUSD)</string>
+</resources>
