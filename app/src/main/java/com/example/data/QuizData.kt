@@ -622,6 +622,330 @@ object QuizData {
                     explanation = "À chaque retour, les ordres restants dans la zone diminuent : privilégiez toujours le premier retest d'une zone fraîche."
                 )
             )
+        ),
+        QuizDefinition(
+            id = "quiz_order_blocks",
+            title = "Maîtrise des 6 Order Blocks",
+            subtitle = "OB haussier/baissier, Breaker, Mitigation, Rejection & Propulsion",
+            badge = "Expert SMC",
+            tone = AccentTone.GREEN,
+            questions = listOf(
+                QuizQuestion(
+                    id = "qob_1",
+                    question = "Comment reconnaître un vrai Order Block Haussier ?",
+                    options = listOf(
+                        "N'importe quelle bougie rouge dans un range plat",
+                        "La dernière bougie rouge avant une impulsion verte qui crée un FVG et casse la structure (BOS)",
+                        "Une grosse bougie verte au plus haut du marché",
+                        "Une moyenne mobile 50"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Un OB haussier valide provoque un BOS/CHoCH, laisse un déséquilibre (FVG) et se situe idéalement en Discount (< 50 %)."
+                ),
+                QuizQuestion(
+                    id = "qob_2",
+                    question = "Quelle est la caractéristique d'un Breaker Block ?",
+                    options = listOf(
+                        "Un ancien OB qui a été cassé violemment APRÈS un balayage de liquidité (Sweep) et change de rôle",
+                        "Un OB qui n'a jamais été touché",
+                        "Un Doji isolé sur M1",
+                        "Une bougie sans mèche"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Le Breaker Block inverse sa polarité : un OB haussier cassé après sweep devient une zone de vente puissante."
+                ),
+                QuizQuestion(
+                    id = "qob_3",
+                    question = "Quelle différence distingue un Mitigation Block d'un Breaker Block ?",
+                    options = listOf(
+                        "Le Mitigation Block n'a PAS de prise de liquidité préalable (sommet plus bas / creux plus haut)",
+                        "Le Mitigation Block n'existe que sur le Bitcoin",
+                        "Le Mitigation Block n'a pas besoin de Stop-Loss",
+                        "Aucune différence"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Dans un Mitigation Block, l'échec à faire un nouveau sommet/creux avant la cassure traduit une sortie d'ordres institutionnels."
+                ),
+                QuizQuestion(
+                    id = "qob_4",
+                    question = "Où place-t-on la zone d'entrée d'un Rejection Block ?",
+                    options = listOf(
+                        "Au milieu d'une petite bougie calme",
+                        "Sur la très longue mèche de rejet (entre le corps et l'extrémité, souvent à 50 %)",
+                        "Au-dessus de la résistance opposée",
+                        "20 dollars plus loin au hasard"
+                    ),
+                    correctIndex = 1,
+                    explanation = "La longue mèche signale un rejet violent : viser son niveau 50 % permet un Stop-Loss très précis."
+                ),
+                QuizQuestion(
+                    id = "qob_5",
+                    question = "Qu'est-ce qu'un Propulsion Block (OB 2) ?",
+                    options = listOf(
+                        "Un second Order Block qui rebondit dans un premier OB puis accélère fortement dans la même direction",
+                        "Un faux OB sans volume",
+                        "Un ordre Sell Stop pendant NFP",
+                        "Une figure Double Sommet"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Dans une forte tendance XAUUSD, OB 2 confirme la puissance acheteuse/vendeuse et évite d'attendre inutilement OB 1."
+                ),
+                QuizQuestion(
+                    id = "qob_6",
+                    question = "Quel indice vous alerte qu'un Order Block est probablement un PIÈGE (Faux OB) ?",
+                    options = listOf(
+                        "Il a cassé la structure avec un FVG",
+                        "Il n'y a eu ni Sweep, ni FVG, ni BOS, et il est mal placé (ex. achat en zone Premium)",
+                        "Il est sur une zone H1 fraîche",
+                        "Le Stop-Loss est placé sous la mèche"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Ne tradez jamais toutes les bougies contraires : filtrez toujours avec BOS, FVG, liquidité et Premium/Discount."
+                )
+            )
+        ),
+        QuizDefinition(
+            id = "quiz_fvg_fibo_ote",
+            title = "Maîtrise FVG, Fibo & OTE",
+            subtitle = "FVG, IFVG, BPR, retracements Fibonacci, 0.705 & extensions",
+            badge = "Précision",
+            tone = AccentTone.BLUE,
+            questions = listOf(
+                QuizQuestion(
+                    id = "qff_1",
+                    question = "Sur une séquence de 3 bougies, comment se forme un FVG Haussier ?",
+                    options = listOf(
+                        "Un vide entre le HAUT de la mèche de bougie 1 et le BAS de la mèche de bougie 3",
+                        "Trois petits Dojis collés",
+                        "Une longue mèche rouge sur un sommet",
+                        "Quand le RSI dépasse 80"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Cette absence de chevauchement traduit une forte pression acheteuse que le prix revient souvent combler partiellement."
+                ),
+                QuizQuestion(
+                    id = "qff_2",
+                    question = "Que signifie le sigle IFVG (Inversion Fair Value Gap) ?",
+                    options = listOf(
+                        "Un indicateur gratuit TradingView",
+                        "Un FVG invalidé par une clôture franche de bougie qui inverse son rôle (support ↔ résistance)",
+                        "Un écart de spread le week-end",
+                        "Une figure Double Creux"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Un FVG baissier franchi avec clôture nette devient une zone de support haussier lors du retest."
+                ),
+                QuizQuestion(
+                    id = "qff_3",
+                    question = "Qu'est-ce qu'un BPR (Balanced Price Range) ?",
+                    options = listOf(
+                        "La zone de chevauchement entre un FVG baissier et un FVG haussier opposés",
+                        "Une limite de perte journalière",
+                        "Un compte démo de 500 $",
+                        "Le prix moyen d'ouverture de Londres"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Le BPR représente une double empreinte institutionnelle (aller-retour explosif) très respectée par XAUUSD."
+                ),
+                QuizQuestion(
+                    id = "qff_4",
+                    question = "Pour tracer Fibonacci en vue d'un ACHAT après une impulsion haussière, comment placez-vous l'outil ?",
+                    options = listOf(
+                        "Du Swing Low (1.00) vers le Swing High (0.00)",
+                        "Du Swing High (1.00) vers le Swing Low (0.00)",
+                        "Horizontalement sur une seule bougie",
+                        "Toujours sur les deux dernières bougies M1"
+                    ),
+                    correctIndex = 0,
+                    explanation = "On part du point d'origine de l'impulsion (1.00) jusqu'à son sommet (0.00) pour mesurer le repli."
+                ),
+                QuizQuestion(
+                    id = "qff_5",
+                    question = "Quels niveaux forment la poche OTE (Optimal Trade Entry) et quel est son point « Sweet Spot » ?",
+                    options = listOf(
+                        "0.10 à 0.236 (sweet spot 0.15)",
+                        "0.618 à 0.786 (sweet spot 0.705)",
+                        "0.382 à 0.50 (sweet spot 0.44)",
+                        "1.50 à 2.00"
+                    ),
+                    correctIndex = 1,
+                    explanation = "La zone 0.618–0.786 (cœur à 0.705) offre un équilibre idéal entre forte probabilité de réaction et Stop-Loss serré."
+                ),
+                QuizQuestion(
+                    id = "qff_6",
+                    question = "À quoi servent principalement les extensions négatives Fibonacci (-0.272 et -0.618) ?",
+                    options = listOf(
+                        "À calculer la taille du lot",
+                        "À fixer des objectifs Take-Profit précis au-delà de l'ancien sommet ou creux (0.00)",
+                        "À supprimer le spread sur MT5",
+                        "À détecter la session asiatique"
+                    ),
+                    correctIndex = 1,
+                    explanation = "TP1 est souvent placé à 0.00 (ancien sommet/creux), puis TP2 à -0.272 et TP3 à -0.618."
+                )
+            )
+        ),
+        QuizDefinition(
+            id = "quiz_snd_bases",
+            title = "Maîtrise des 4 Bases SND",
+            subtitle = "DBR, RBR, RBD, DBD, lignes proximale/distale & bases fraîches",
+            badge = "Offre/Dem.",
+            tone = AccentTone.GREEN,
+            questions = listOf(
+                QuizQuestion(
+                    id = "qsnd_1",
+                    question = "Que signifie DBR (Drop-Base-Rally) et quel type de zone crée-t-il ?",
+                    options = listOf(
+                        "Une zone de Demande (achat) de retournement haussier",
+                        "Une zone d'Offre (vente) de continuation baissière",
+                        "Une zone neutre à ignorer",
+                        "Un indicateur de volume MT5"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Après une chute (Drop) et une pause serrée (Base), le départ explosif vert (Rally) révèle une forte Demande."
+                ),
+                QuizQuestion(
+                    id = "qsnd_2",
+                    question = "Quelle figure SND utilise-t-on pour rejoindre une tendance HAUSSIÈRE déjà en cours ?",
+                    options = listOf(
+                        "RBD (Rally-Base-Drop)",
+                        "RBR (Rally-Base-Rally)",
+                        "DBD (Drop-Base-Drop)",
+                        "Double Sommet"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Le RBR est une base de continuation haussière : on achète le 1er repli sur la pause entre deux rallyes."
+                ),
+                QuizQuestion(
+                    id = "qsnd_3",
+                    question = "Quelle est la différence entre RBD et DBD ?",
+                    options = listOf(
+                        "RBD est un retournement baissier (Offre), DBD est une continuation baissière (Offre)",
+                        "RBD sert à acheter, DBD sert à vendre",
+                        "DBD n'a jamais de Base",
+                        "Aucune différence"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Les deux créent des zones d'Offre (vente) : RBD termine une hausse, alors que DBD poursuit une baisse."
+                ),
+                QuizQuestion(
+                    id = "qsnd_4",
+                    question = "Lors du tracé d'une zone SND, à quoi correspondent la Ligne Proximale et la Ligne Distale ?",
+                    options = listOf(
+                        "Proximale = Entrée (bord proche du prix) • Distale = Stop-Loss (mèche extrême de la base)",
+                        "Proximale = Take-Profit • Distale = Spread",
+                        "Les deux servent uniquement à mesurer le levier",
+                        "Elles remplacent la session de Londres"
+                    ),
+                    correctIndex = 0,
+                    explanation = "On entre idéalement sur la ligne Proximale et on invalide la zone derrière la ligne Distale."
+                ),
+                QuizQuestion(
+                    id = "qsnd_5",
+                    question = "Combien de bougies compose idéalement une « bonne » Base (Base A+) ?",
+                    options = listOf(
+                        "1 à 3 petites bougies serrées suivies d'un départ explosif (ERC)",
+                        "15 à 25 bougies lentes en range",
+                        "Une seule grande bougie plate sans mouvement après",
+                        "Plus de 40 bougies"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Une Base courte suivie de bougies impulsives (ERC + FVG) montre un déséquilibre net entre acheteurs et vendeurs."
+                ),
+                QuizQuestion(
+                    id = "qsnd_6",
+                    question = "Pourquoi privilégier le 1er retour (zone fraîche) sur une base SND ?",
+                    options = listOf(
+                        "Parce que le broker réduit le spread uniquement au 1er retour",
+                        "Parce qu'à chaque retest, les ordres institutionnels restants dans la base s'épuisent",
+                        "Parce que le 3e retour rapporte toujours plus",
+                        "Parce qu'il est interdit d'entrer après le 1er retour"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Une zone déjà testée 2 ou 3 fois a absorbé la majorité de ses ordres en attente et risque davantage de casser."
+                )
+            )
+        ),
+        QuizDefinition(
+            id = "quiz_liquidity_amd",
+            title = "Liquidité & AMD (PO3)",
+            subtitle = "BSL/SSL, Inducement, Trendline, Asian High/Low, IRL↔ERL & Judas Swing",
+            badge = "Institutionnel",
+            tone = AccentTone.RED,
+            questions = listOf(
+                QuizQuestion(
+                    id = "qliq_1",
+                    question = "Où se trouvent exactement la BSL (Buy-Side Liquidity) et la SSL (Sell-Side Liquidity) ?",
+                    options = listOf(
+                        "BSL au-dessus des sommets égaux (EQH) • SSL sous les creux égaux (EQL)",
+                        "BSL sous les supports • SSL au-dessus des résistances",
+                        "Uniquement sur le RSI (14)",
+                        "Sur les moyennes mobiles 200"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Les stops des vendeurs s'accumulent au-dessus des sommets (BSL) et ceux des acheteurs sous les creux (SSL)."
+                ),
+                QuizQuestion(
+                    id = "qliq_2",
+                    question = "Quel est le rôle de l'Inducement (IDM) en SMC ?",
+                    options = listOf(
+                        "Servir d'appât pour piéger les entrées précoces avant que le prix ne touche le vrai OB / FVG",
+                        "Remplacer le Take-Profit",
+                        "Réduire le spread sur MT5",
+                        "Indiquer la fin de la semaine"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Attendre le balayage de l'IDM évite de devenir soi-même la liquidité juste devant l'Order Block institutionnel."
+                ),
+                QuizQuestion(
+                    id = "qliq_3",
+                    question = "Que font souvent les institutions face à une ligne de tendance (Trendline) très « propre » touchée 3 ou 4 fois ?",
+                    options = listOf(
+                        "Elles la respectent éternellement",
+                        "Elles la percent rapidement pour balayer les stops accumulés dessous/dessus avant de repartir",
+                        "Elles ferment le marché de l'or",
+                        "Elles doublent le levier"
+                    ),
+                    correctIndex = 1,
+                    explanation = "La cassure brutale d'une trendline liquide la cascade de Stop-Loss et alimente le vrai mouvement institutionnel."
+                ),
+                QuizQuestion(
+                    id = "qliq_4",
+                    question = "Comment le prix voyage-t-il en permanence entre IRL et ERL ?",
+                    options = listOf(
+                        "Il alterne entre liquidité interne (FVG/OB) et liquidité externe (Swing High/Low)",
+                        "Il ne touche jamais les FVG",
+                        "Il reste bloqué toute la journée en Asie",
+                        "Il monte uniquement en ligne droite"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Le cycle de livraison du prix suit la boucle : IRL (FVG/OB) → ERL (sommet/creux) → IRL → ERL."
+                ),
+                QuizQuestion(
+                    id = "qliq_5",
+                    question = "Que signifient les 3 lettres du cycle AMD (Power of Three) ?",
+                    options = listOf(
+                        "Achat – Marge – Dividende",
+                        "Accumulation – Manipulation – Distribution",
+                        "Analyse – Moyenne – Drawdown",
+                        "Asie – Midi – Dimanche"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Le marché accumule (range Asie), manipule (Judas Swing qui balaye un bord), puis distribue dans la vraie direction."
+                ),
+                QuizQuestion(
+                    id = "qliq_6",
+                    question = "Dans un AMD Haussier (PO3 Bullish), qu'est-ce que le « Judas Swing » ?",
+                    options = listOf(
+                        "Une fausse cassure baissière sous le range asiatique pour piéger les vendeurs avant la vraie hausse",
+                        "La clôture définitive de la semaine",
+                        "Un indicateur de tendance sur Free Chart",
+                        "Un ordre Take-Profit trop éloigné"
+                    ),
+                    correctIndex = 0,
+                    explanation = "Le Judas Swing correspond à la phase M (Manipulation) qui crée souvent le plus bas de la journée sur XAUUSD."
+                )
+            )
         )
     )
 }

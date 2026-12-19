@@ -106,24 +106,36 @@ fun ParcoursScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Hero Header mode sombre bleu/vert/rouge
+        // Hero Header mode sombre bleu/vert/rouge avec illustration
         item {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(22.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                TradeBlue.copy(alpha = 0.24f),
-                                NightNavy,
-                                BullGreen.copy(alpha = 0.14f)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_trading_foundations_1797686803989),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    DeepObsidian.copy(alpha = 0.72f),
+                                    NightNavy.copy(alpha = 0.88f),
+                                    DeepObsidian.copy(alpha = 0.96f)
+                                )
                             )
                         )
-                    )
-                    .padding(18.dp)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                )
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -255,14 +267,14 @@ fun ParcoursScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
-                                text = "Stratégies SMC & SND",
+                                text = "OB, FVG, Liq, AMD & SND",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = IceWhite
                             )
-                            AccentPill(text = "NOUVEAU", tone = AccentTone.GREEN)
+                            AccentPill(text = "ILLUSTRÉ", tone = AccentTone.GREEN)
                         }
                         Text(
-                            text = "BOS, CHoCH, Liquidity Sweep, Order Blocks, FVG, et zones RBR / DBR / RBD / DBD pour XAUUSD.",
+                            text = "6 Order Blocks, 4 FVG, Fibo/OTE, 5 Liquidités, AMD/PO3 & 4 bases SND illustrés.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MutedSlateText,
                             maxLines = 2,

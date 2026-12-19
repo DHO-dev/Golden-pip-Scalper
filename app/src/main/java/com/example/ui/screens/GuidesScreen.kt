@@ -42,6 +42,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,6 +58,8 @@ import com.example.data.GuideStep
 import com.example.data.GuidesData
 import com.example.data.UserProgress
 import com.example.ui.components.AccentPill
+import com.example.ui.components.PlatformMockupFullscreenDialog
+import com.example.ui.components.PlatformStepMockup
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.TerminalCard
 import com.example.ui.components.brightColor
@@ -93,6 +97,7 @@ fun GuidesScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) } // 0 = MT5, 1 = Free Chart
+    var zoomedGuide by remember { mutableStateOf<Pair<Boolean, GuideStep>?>(null) }
 
     LazyColumn(
         modifier = modifier
@@ -110,7 +115,7 @@ fun GuidesScreen(
                     color = IceWhite
                 )
                 Text(
-                    text = "Analysez proprement sur Free Chart (TradingView), puis exécutez sans erreur sur MetaTrader 5.",
+                    text = "Guides mobiles illustrés étape par étape : analysez sur Free Chart, puis exécutez sans erreur sur MetaTrader 5.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = CoolSlateText
                 )
@@ -150,7 +155,11 @@ fun GuidesScreen(
 
         if (selectedTab == 0) {
             items(GuidesData.mt5Steps, key = { "mt5_${it.number}" }) { step ->
-                PlatformGuideCard(step)
+                PlatformGuideCard(
+                    step = step,
+                    isMt5 = true,
+                    onZoomMockup = { zoomedGuide = true to step }
+                )
             }
 
             item {
@@ -175,7 +184,11 @@ fun GuidesScreen(
             }
         } else {
             items(GuidesData.freeChartSteps, key = { "fc_${it.number}" }) { step ->
-                PlatformGuideCard(step)
+                PlatformGuideCard(
+                    step = step,
+                    isMt5 = false,
+                    onZoomMockup = { zoomedGuide = false to step }
+                )
             }
 
             item {
@@ -231,6 +244,14 @@ fun GuidesScreen(
 
         item { Spacer(modifier = Modifier.height(14.dp)) }
     }
+
+    zoomedGuide?.let { (isMt5, step) ->
+        PlatformMockupFullscreenDialog(
+            isMt5 = isMt5,
+            step = step,
+            onDismiss = { zoomedGuide = null }
+        )
+    }
 }
 
 @Composable
@@ -271,11 +292,15 @@ private fun GuideSegmentButton(
 }
 
 @Composable
-private fun PlatformGuideCard(step: GuideStep) {
+private fun PlatformGuideCard(
+    step: GuideStep,
+    isMt5: Boolean,
+    onZoomMockup: () -> Unit
+) {
     TerminalCard(borderColor = step.tone.primaryColor().copy(alpha = 0.45f)) {
         Column(
             modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -300,6 +325,14 @@ private fun PlatformGuideCard(step: GuideStep) {
                     Text(step.subtitle, style = MaterialTheme.typography.labelSmall, color = step.tone.brightColor())
                 }
             }
+
+            // Aperçu mobile exact annoté (cliquable pour zoom plein écran)
+            PlatformStepMockup(
+                isMt5 = isMt5,
+                stepNumber = step.number,
+                onClick = onZoomMockup,
+                modifier = Modifier.testTag(if (isMt5) "mt5_mockup_${step.number}" else "fc_mockup_${step.number}")
+            )
 
             Text(step.explanation, style = MaterialTheme.typography.bodySmall, color = CoolSlateText)
 

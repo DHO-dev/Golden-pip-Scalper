@@ -123,8 +123,8 @@ fun ChartsLabScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Stratégies SMC & SND intégrées", style = MaterialTheme.typography.titleSmall, color = BullGreenBright)
-                        Text("Testez les scénarios Sweep+OB/FVG et DBR ci-dessous ou ouvrez le guide complet.", style = MaterialTheme.typography.labelSmall, color = CoolSlateText)
+                        Text("OB, FVG, Fibonacci, OTE & SND", style = MaterialTheme.typography.titleSmall, color = BullGreenBright)
+                        Text("Testez Sweep+OB/FVG et DBR ci-dessous ou ouvrez les schémas & calculateur OTE.", style = MaterialTheme.typography.labelSmall, color = CoolSlateText)
                     }
                     AccentPill(text = "Ouvrir", tone = AccentTone.BLUE)
                 }
